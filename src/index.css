@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.agape-app-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.agape-app-content {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: max(24px, env(safe-area-inset-top)) 20px calc(112px + env(safe-area-inset-bottom));
+}
+
+.agape-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.agape-bottom-nav-inner {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 8px 8px 16px;
+}
+
+.agape-login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-inline: max(32px, env(safe-area-inset-left));
+  padding-inline: max(32px, env(safe-area-inset-right));
+}
+
+.agape-map-viewport {
+  height: clamp(180px, 55vw, 220px);
+  aspect-ratio: 16 / 7;
+}
+
+.agape-map-open {
+  display: none;
+}
+
+.agape-bible-toolbar {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 360px) {
+  .agape-app-content {
+    padding-inline: 12px;
+  }
+
+  .agape-bible-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .agape-bible-toolbar > button:first-child {
+    max-width: 45%;
+  }
+
+  .agape-bottom-nav-inner button {
+    font-size: 10px;
+  }
+
+  .agape-bottom-nav-inner button span:last-child {
+    max-width: 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 420px) {
+  .agape-app-content {
+    max-width: 100%;
+    padding-inline: 16px;
+  }
+
+  .agape-bottom-nav-inner {
+    padding-inline: 4px;
+  }
+
+  .agape-bottom-nav-inner button {
+    min-width: 0;
+  }
+
+  .agape-login {
+    padding-inline: 20px;
+  }
+
+  .agape-map-viewport {
+    height: 180px;
+  }
+}
+
+@media (min-width: 768px) {
+  .agape-app-content {
+    max-width: 960px;
+    padding-inline: 32px;
+  }
+
+  .agape-bottom-nav-inner {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .agape-app-content {
+    max-width: 1080px;
+  }
+
+  .agape-bottom-nav-inner {
+    max-width: 1080px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .agape-login {
+    justify-content: flex-start !important;
+    padding-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
